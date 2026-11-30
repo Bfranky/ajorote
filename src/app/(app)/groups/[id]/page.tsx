@@ -20,7 +20,7 @@ export default async function GroupOverviewPage({
 }) {
   const { id } = await params;
   const user = await requireUser();
-  const overview = getGroupOverview(id, user);
+  const overview = await getGroupOverview(id, user);
   if (!overview) notFound();
 
   const { group, membership, members, cycles, contributions, ledgerEvents } =

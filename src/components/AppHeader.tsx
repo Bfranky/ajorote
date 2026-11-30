@@ -1,7 +1,21 @@
 import Link from "next/link";
 import { signOutAction } from "@/server/actions/auth";
+import { KycStatus } from "@/server/types";
 
-export function AppHeader({ userName }: { userName: string }) {
+export function AppHeader({
+  userName,
+  kycStatus,
+}: {
+  userName: string;
+  kycStatus: KycStatus;
+}) {
+  const kycLabel =
+    kycStatus === "verified"
+      ? "Verified"
+      : kycStatus === "pending"
+        ? "KYC Pending"
+        : "Verify ID";
+
   return (
     <header
       style={{
@@ -41,10 +55,28 @@ export function AppHeader({ userName }: { userName: string }) {
               background: "var(--accent)",
             }}
           />
-          <span>Ajo Ledger</span>
+          <span>AjoRote</span>
         </Link>
 
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <Link
+            href="/verify"
+            style={{
+              fontSize: "12px",
+              fontWeight: 600,
+              padding: "5px 10px",
+              borderRadius: "999px",
+              border: "1px solid var(--line)",
+              background:
+                kycStatus === "verified" ? "#E8F5EE" : "var(--surface-2)",
+              color:
+                kycStatus === "verified"
+                  ? "var(--primary)"
+                  : "var(--text-soft)",
+            }}
+          >
+            {kycLabel}
+          </Link>
           <span
             style={{
               fontSize: "13px",

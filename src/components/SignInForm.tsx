@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { Button } from "@/components/Button";
 import { Field, inputStyle } from "@/components/Field";
+import { NIGERIAN_STATES } from "@/lib/states";
 import {
   AuthActionState,
   registerAction,
@@ -68,23 +69,44 @@ export function SignInForm() {
         style={{ display: "flex", flexDirection: "column", gap: "16px" }}
       >
         {mode === "register" && (
-          <Field id="fullName" label="Full name">
-            <input
+          <>
+            <Field
               id="fullName"
-              name="fullName"
-              type="text"
-              required
-              autoComplete="name"
-              placeholder="Adaeze Nwosu"
-              style={inputStyle}
-            />
-          </Field>
+              label="Legal full name"
+              hint="Enter your exact legal name as registered on your BVN and NIN"
+            >
+              <input
+                id="fullName"
+                name="fullName"
+                type="text"
+                required
+                autoComplete="name"
+                placeholder="First Middle Last"
+                style={inputStyle}
+              />
+            </Field>
+
+            <Field
+              id="dateOfBirth"
+              label="Date of birth"
+              hint="Must match your government ID record"
+            >
+              <input
+                id="dateOfBirth"
+                name="dateOfBirth"
+                type="date"
+                required
+                autoComplete="bday"
+                style={inputStyle}
+              />
+            </Field>
+          </>
         )}
 
         <Field
           id="phone"
           label="Phone number"
-          hint="11-digit Nigerian number, for example 08031234567"
+          hint="11-digit Nigerian number (e.g. 08031234567)"
         >
           <input
             id="phone"
@@ -97,12 +119,86 @@ export function SignInForm() {
           />
         </Field>
 
-        <Field id="password" label="Password">
+        {mode === "register" && (
+          <>
+            <Field
+              id="bvn"
+              label="Bank Verification Number (BVN)"
+              hint="11-digit NIBSS BVN for identity verification"
+            >
+              <input
+                id="bvn"
+                name="bvn"
+                type="text"
+                inputMode="numeric"
+                maxLength={11}
+                required
+                placeholder="11-digit BVN"
+                style={inputStyle}
+              />
+            </Field>
+
+            <Field
+              id="nin"
+              label="National Identification Number (NIN)"
+              hint="11-digit NIMC NIN to link your government profile"
+            >
+              <input
+                id="nin"
+                name="nin"
+                type="text"
+                inputMode="numeric"
+                maxLength={11}
+                required
+                placeholder="11-digit NIN"
+                style={inputStyle}
+              />
+            </Field>
+
+            <Field id="residentialAddress" label="Residential address">
+              <input
+                id="residentialAddress"
+                name="residentialAddress"
+                type="text"
+                required
+                autoComplete="street-address"
+                placeholder="House number, street, city"
+                style={inputStyle}
+              />
+            </Field>
+
+            <Field id="stateOfResidence" label="State of residence">
+              <select
+                id="stateOfResidence"
+                name="stateOfResidence"
+                required
+                defaultValue=""
+                style={inputStyle}
+              >
+                <option value="" disabled>
+                  Select state
+                </option>
+                {NIGERIAN_STATES.map((state) => (
+                  <option key={state} value={state}>
+                    {state}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          </>
+        )}
+
+        <Field
+          id="password"
+          label="Password"
+          hint={mode === "register" ? "Minimum 8 characters" : undefined}
+        >
           <input
             id="password"
             name="password"
             type="password"
             required
+            minLength={mode === "register" ? 8 : undefined}
             autoComplete={
               mode === "signin" ? "current-password" : "new-password"
             }
@@ -128,28 +224,13 @@ export function SignInForm() {
         <div style={{ marginTop: "8px" }}>
           <Button type="submit" disabled={pending}>
             {pending
-              ? "Please wait..."
+              ? "Verifying & please wait..."
               : mode === "signin"
                 ? "Sign in"
-                : "Create account"}
+                : "Create verified account"}
           </Button>
         </div>
       </form>
-
-      <div
-        style={{
-          marginTop: "8px",
-          padding: "14px",
-          borderRadius: "var(--r-control)",
-          background: "var(--surface-2)",
-          fontSize: "13px",
-          color: "var(--text-soft)",
-        }}
-      >
-        <strong style={{ color: "var(--primary)" }}>Pilot test accounts:</strong>
-        <div>Admin: 08031234567 / pilot1234</div>
-        <div>Member: 08059876543 / pilot1234</div>
-      </div>
     </div>
   );
 }

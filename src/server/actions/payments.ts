@@ -13,7 +13,7 @@ export async function confirmPaymentAction(formData: FormData): Promise<void> {
   const groupId = String(formData.get("groupId") ?? "");
   const contributionId = String(formData.get("contributionId") ?? "");
 
-  confirmContributionPayment({
+  await confirmContributionPayment({
     groupId,
     contributionId,
     actor: user,
@@ -28,7 +28,7 @@ export async function markLateAction(formData: FormData): Promise<void> {
   const groupId = String(formData.get("groupId") ?? "");
   const contributionId = String(formData.get("contributionId") ?? "");
 
-  markContributionLate({
+  await markContributionLate({
     groupId,
     contributionId,
     actor: user,
@@ -43,7 +43,7 @@ export async function confirmPayoutAction(formData: FormData): Promise<void> {
   const groupId = String(formData.get("groupId") ?? "");
   const cycleId = String(formData.get("cycleId") ?? "");
 
-  confirmCyclePayout({
+  await confirmCyclePayout({
     groupId,
     cycleId,
     actor: user,

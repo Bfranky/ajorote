@@ -29,7 +29,7 @@ export async function addMemberAction(
   }
 
   try {
-    addMemberToGroup({
+    await addMemberToGroup({
       groupId,
       actor: user,
       fullName,

@@ -1,6 +1,7 @@
 import {
   bigint,
   bigserial,
+  boolean,
   date,
   integer,
   jsonb,
@@ -33,11 +34,31 @@ export const payoutStatusEnum = pgEnum("payout_status", [
 
 export const memberRoleEnum = pgEnum("member_role", ["admin", "member"]);
 
+export const kycStatusEnum = pgEnum("kyc_status", [
+  "unverified",
+  "pending",
+  "verified",
+  "failed",
+]);
+
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
   fullName: text("full_name").notNull(),
   phone: text("phone").notNull().unique(),
   passwordHash: text("password_hash"),
+  dateOfBirth: date("date_of_birth"),
+  residentialAddress: text("residential_address"),
+  stateOfResidence: text("state_of_residence"),
+  bvnLast4: text("bvn_last4"),
+  bvnHash: text("bvn_hash"),
+  bvnVerified: boolean("bvn_verified").default(false).notNull(),
+  ninLast4: text("nin_last4"),
+  ninHash: text("nin_hash"),
+  ninVerified: boolean("nin_verified").default(false).notNull(),
+  kycStatus: kycStatusEnum("kyc_status").default("unverified").notNull(),
+  kycProvider: text("kyc_provider"),
+  kycReference: text("kyc_reference"),
+  kycVerifiedAt: timestamp("kyc_verified_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 

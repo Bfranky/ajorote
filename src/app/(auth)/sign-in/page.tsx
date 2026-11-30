@@ -41,11 +41,11 @@ export default async function SignInPage() {
               background: "var(--accent)",
             }}
           />
-          <span>Ajo Ledger</span>
+          <span>AjoRote</span>
         </div>
-        <h1 style={{ fontSize: "30px" }}>Sign in to your group</h1>
+        <h1 style={{ fontSize: "30px" }}>Official Ajo Group Ledger</h1>
         <p style={{ margin: "8px 0 0", color: "var(--text-soft)" }}>
-          See who has paid, who collects next, and every record in one place.
+          Verified rotating savings with transparent contributions, payout schedules, and an immutable ledger.
         </p>
       </div>
 

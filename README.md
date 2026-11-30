@@ -1,18 +1,11 @@
-# Ajo Ledger (`ajo-next`)
+# AjoRote (`ajo-next`)
 
-Rotating group savings (ajo) app built with Next.js App Router, TypeScript, Drizzle ORM, and Neon Postgres, following the **Ajo Foundation** specification.
-
-## Design System ("Ledger")
-
-Three-colour 60 / 30 / 10 palette:
-- **60% Surface**: `#F5F7F4` (`#EBEFEA` secondary surface)
-- **30% Primary**: `#0F3B2E` (deep green, `#082A20` button edge)
-- **10% Accent**: `#B88A2D` (brass)
-- **Font**: Manrope (`500` body/labels, `600` headings/figures)
+Official rotating group savings (ajo) platform built with Next.js App Router, TypeScript, Drizzle ORM, and Neon Postgres.
 
 ## Screens
 
-- `/sign-in` — Phone and password sign-in / account creation
+- `/sign-in` — Phone and password sign-in, plus verified account registration (Legal Name, Date of Birth, BVN, NIN, Residential Address)
+- `/verify` — Government Identity Verification (BVN & NIN status and linking)
 - `/groups` — My groups
 - `/groups/new` — Create a rotating ajo group
 - `/groups/[id]` — Group overview, current month collection, payment & payout confirmation
@@ -21,18 +14,22 @@ Three-colour 60 / 30 / 10 palette:
 - `/groups/[id]/history` — Append-only ledger history (newest first)
 - `/api/cron/reminders` — Daily reminder endpoint for Termii SMS
 
-## Getting Started
+## Production Setup (Vercel + Neon + KYC)
+
+1. Copy `.env.example` to `.env` (or add the variables in **Vercel → Project Settings → Environment Variables**).
+2. Set `DATABASE_URL` to your Neon Postgres connection string and run [`database/schema.sql`](database/schema.sql) in the Neon SQL editor.
+3. Set `BETTER_AUTH_SECRET` and `CRON_SECRET` to strong random secrets.
+4. Configure one Nigerian KYC provider for live BVN & NIN verification:
+   - **Dojah**: `DOJAH_APP_ID`, `DOJAH_API_KEY`
+   - **Prembly (IdentityPass)**: `PREMBLY_API_KEY`, `PREMBLY_APP_ID`
+   - **QoreID**: `QOREID_CLIENT_ID`, `QOREID_CLIENT_SECRET`
+5. Optionally set `TERMII_API_KEY` and `TERMII_SENDER_ID` for automated SMS payment reminders.
+
+## Local Development
 
 ```bash
-cd ajo-next
 npm install
 npm run dev
 ```
 
 Open `http://localhost:3000`.
-
-By default, the app runs in local pilot mode using `.ajo-data.json` with a seeded sample group:
-- **Admin**: `08031234567` / `pilot1234`
-- **Member**: `08059876543` / `pilot1234`
-
-To connect Neon Postgres and Termii SMS, copy `.env.example` to `.env`, set `DATABASE_URL`, `BETTER_AUTH_SECRET`, `TERMII_API_KEY`, and `CRON_SECRET`, and run `database/schema.sql` in the Neon SQL editor.

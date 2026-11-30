@@ -16,7 +16,7 @@ export async function runDrawAction(
   const user = await requireUser();
 
   try {
-    runGroupDraw({ groupId, actor: user });
+    await runGroupDraw({ groupId, actor: user });
   } catch (err) {
     return {
       error: err instanceof Error ? err.message : "Could not run draw.",

@@ -14,7 +14,7 @@ export default async function GroupSchedulePage({
 }) {
   const { id } = await params;
   const user = await requireUser();
-  const overview = getGroupOverview(id, user);
+  const overview = await getGroupOverview(id, user);
   if (!overview) notFound();
 
   const { group, members, cycles } = overview;

@@ -10,9 +10,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Ajo Ledger — Rotating Group Savings",
+  title: "AjoRote — Verified Rotating Group Savings",
   description:
-    "One clear place for your ajo group to track monthly payments, payout order, and group history.",
+    "Official platform for verified ajo savings groups to track contributions, payout schedules, and immutable group history.",
 };
 
 export default function RootLayout({

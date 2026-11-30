@@ -13,7 +13,7 @@ export default async function GroupHistoryPage({
 }) {
   const { id } = await params;
   const user = await requireUser();
-  const overview = getGroupOverview(id, user);
+  const overview = await getGroupOverview(id, user);
   if (!overview) notFound();
 
   const { group, ledgerEvents } = overview;

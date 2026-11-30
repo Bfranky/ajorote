@@ -4,12 +4,26 @@ create type group_status as enum ('draft','drawn','active','completed');
 create type contribution_status as enum ('pending','paid','late');
 create type payout_status as enum ('waiting','due','paid');
 create type member_role as enum ('admin','member');
+create type kyc_status as enum ('unverified','pending','verified','failed');
 
 create table users (
   id uuid primary key default gen_random_uuid(),
   full_name text not null,
   phone text not null unique,
   password_hash text,
+  date_of_birth date,
+  residential_address text,
+  state_of_residence text,
+  bvn_last4 text,
+  bvn_hash text,
+  bvn_verified boolean not null default false,
+  nin_last4 text,
+  nin_hash text,
+  nin_verified boolean not null default false,
+  kyc_status kyc_status not null default 'unverified',
+  kyc_provider text,
+  kyc_reference text,
+  kyc_verified_at timestamptz,
   created_at timestamptz not null default now()
 );
 

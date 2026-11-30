@@ -2,12 +2,26 @@ export type GroupStatus = "draft" | "drawn" | "active" | "completed";
 export type ContributionStatus = "pending" | "paid" | "late";
 export type PayoutStatus = "waiting" | "due" | "paid";
 export type MemberRole = "admin" | "member";
+export type KycStatus = "unverified" | "pending" | "verified" | "failed";
 
 export interface UserRecord {
   id: string;
   fullName: string;
   phone: string;
   passwordHash: string;
+  dateOfBirth: string | null;
+  residentialAddress: string | null;
+  stateOfResidence: string | null;
+  bvnLast4: string | null;
+  bvnHash: string | null;
+  bvnVerified: boolean;
+  ninLast4: string | null;
+  ninHash: string | null;
+  ninVerified: boolean;
+  kycStatus: KycStatus;
+  kycProvider: string | null;
+  kycReference: string | null;
+  kycVerifiedAt: string | null;
   createdAt: string;
 }
 

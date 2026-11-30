@@ -33,7 +33,7 @@ export async function createGroupAction(
     return { error: "Select a valid start month." };
   }
 
-  const group = createGroup({
+  const group = await createGroup({
     user,
     name,
     amountKobo: nairaToKobo(amountNaira),

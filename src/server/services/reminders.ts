@@ -6,7 +6,7 @@ export async function runDailyReminders(): Promise<{
   processed: number;
   sent: number;
 }> {
-  const dueList = getDueReminders();
+  const dueList = await getDueReminders();
   let sentCount = 0;
 
   for (const item of dueList) {
@@ -23,7 +23,7 @@ export async function runDailyReminders(): Promise<{
     const res = await sendSms(item.phone, text);
     if (res.sent) sentCount += 1;
 
-    markReminderSent({
+    await markReminderSent({
       contributionId: item.contributionId,
       groupId: item.groupId,
       memberName: item.memberName,

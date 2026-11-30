@@ -7,7 +7,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-      <AppHeader userName={user.fullName} />
+      <AppHeader userName={user.fullName} kycStatus={user.kycStatus} />
       <main style={{ flex: 1 }}>{children}</main>
     </div>
   );

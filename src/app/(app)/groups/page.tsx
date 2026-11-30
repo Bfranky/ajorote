@@ -6,10 +6,40 @@ import { listGroupsForUser } from "@/server/store";
 
 export default async function GroupsPage() {
   const user = await requireUser();
-  const items = listGroupsForUser(user);
+  const items = await listGroupsForUser(user);
 
   return (
     <div className="container-app">
+      {user.kycStatus !== "verified" && (
+        <div
+          style={{
+            marginBottom: "20px",
+            padding: "14px 16px",
+            borderRadius: "var(--r-control)",
+            border: "1px solid var(--line)",
+            background: "var(--surface-2)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "12px",
+            flexWrap: "wrap",
+          }}
+        >
+          <div style={{ fontSize: "14px", color: "var(--text)" }}>
+            <strong>Identity verification ({user.kycStatus}):</strong>{" "}
+            {user.kycStatus === "pending"
+              ? "Your BVN & NIN details are saved and awaiting live verification."
+              : "Link your BVN and NIN to complete government identity verification."}
+          </div>
+          <Link
+            href="/verify"
+            className="btn btn-secondary"
+            style={{ minHeight: "40px", minWidth: "auto", padding: "0 14px", fontSize: "13px" }}
+          >
+            {user.kycStatus === "pending" ? "View KYC status" : "Verify BVN & NIN"}
+          </Link>
+        </div>
+      )}
       <div
         style={{
           display: "flex",
