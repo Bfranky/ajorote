@@ -1,0 +1,145 @@
+/* Ledger design tokens: 60% surface (#F5F7F4), 30% primary (#0F3B2E), 10% accent (#B88A2D) */
+:root {
+  --surface: #F5F7F4;
+  --surface-2: #EBEFEA;
+  --primary: #0F3B2E;
+  --primary-edge: #082A20;
+  --accent: #B88A2D;
+  --text: #14261F;
+  --text-soft: #4C5F57;
+  --line: #D5DDD7;
+  --danger: #A33A2B;
+
+  --font: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --w-body: 500;
+  --w-head: 600;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+
+  --r-control: 14px;
+  --r-sheet: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: var(--w-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: var(--w-head);
+  line-height: 1.2;
+  margin: 0;
+  color: var(--primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Core button system */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 var(--s6);
+  width: 100%;
+  border-radius: var(--r-control);
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font);
+  font-weight: var(--w-head);
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.12s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 3px 0 var(--primary-edge);
+}
+
+.btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--primary-edge);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+
+.btn-quiet {
+  background: none;
+  color: var(--primary);
+  min-height: 48px;
+  width: auto;
+  padding: 0 var(--s3);
+}
+
+.btn-quiet:focus-visible,
+.btn-quiet:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .btn {
+    width: auto;
+    min-width: 200px;
+  }
+}
+
+/* Layout helpers */
+.container-app {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--s5);
+}
+
+@media (min-width: 960px) {
+  .container-wide {
+    max-width: 980px;
+  }
+}
